@@ -22,7 +22,7 @@ scripts:
 
       pm.test("Response body contains correct userId", function () {
           var jsonData = pm.response.json();
-          pm.expect(jsonData.args.userId).to.eql("777");
+          pm.expect(jsonData.args.userId).to.eql(String(pm.iterationData.get("newUserId")));
       });
 
       pm.test("Response has correct content-type", function () {
