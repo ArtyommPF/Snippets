@@ -1,18 +1,32 @@
 $kind: http-request
-url: https://postman-echo.com/get?userId=777
+url: https://postman-echo.com/get?userId={{newUserId}}
 method: GET
 queryParams:
-  userId: "777"
+  userId: "{{newUserId}}"
 scripts:
   - type: afterResponse
-    code: "try {\r
+    code: |-
+      try {
+          pm.environment.set("userId", pm.response.json().args.userId);
+      } catch (e) {
+          console.log(e);
+      }
 
-      \    pm.environment.set(\"userId\", pm.response.json().args.userId);\r
+      pm.test("Status code is 200", function () {
+          pm.response.to.have.status(200);
+      });
 
-      } catch (e) {\r
+      pm.test("Response time is less than 1000ms", function () {
+          pm.expect(pm.response.responseTime).to.be.below(1000);
+      });
 
-      \    console.log(e);\r
+      pm.test("Response body contains correct userId", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.args.userId).to.eql("777");
+      });
 
-      }"
+      pm.test("Response has correct content-type", function () {
+          pm.response.to.have.header("Content-Type", "application/json; charset=utf-8");
+      });
     language: text/javascript
 order: 1000
