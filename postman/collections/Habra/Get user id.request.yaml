@@ -1,0 +1,28 @@
+$kind: http-request
+url: https://postman-echo.com/get?userId=777
+method: GET
+queryParams:
+  userId: "777"
+scripts:
+  - type: afterResponse
+    code: "pm.test(\"Status is ok, response is json\", function () {\r
+
+      \    pm.response.to.be.ok;\r
+
+      \    pm.response.to.be.json;\r
+
+      });\r
+
+      \r
+
+      try {\r
+
+      \    pm.environment.set(\"userId\", pm.response.json().args.userId);\r
+
+      } catch (e) {\r
+
+      \    console.log(e);\r
+
+      }"
+    language: text/javascript
+order: 1000
