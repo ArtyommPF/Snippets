@@ -1,1 +1,11 @@
 $kind: collection
+scripts:
+  - type: http:afterResponse
+    code: "pm.test(\"Status is ok, response is json\", function () {\r
+
+      \    pm.response.to.be.ok;\r
+
+      \    pm.response.to.be.json;\r
+
+      });"
+    language: text/javascript
