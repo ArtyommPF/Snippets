@@ -1,0 +1,80 @@
+$kind: http-request
+description: ""
+url: https://postman-echo.com/post
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"profile\" : {\r
+
+    \        \"userId\": {{userId}},\r
+
+    \        \"username\": \"Bob\",\r
+
+    \        \"scores\": [1, 2, 3, 4, 5],\r
+
+    \        \"age\": 21,\r
+
+    \        \"rating\": {\"min\": 20, \"max\": 100}\r
+
+    \    }\r
+
+    }"
+scripts:
+  - type: afterResponse
+    code: "var profile = pm.response.json().data.profile;\r
+
+      \r
+
+      var scheme = {\r
+
+      \    \"type\": \"object\",\r
+
+      \    \"required\": [\"userId\", \"username\"],\r
+
+      \    \"properties\": {\r
+
+      \        \"userId\": {\"type\": \"integer\"},\r
+
+      \        \"username\": {\"type\": \"string\"},\r
+
+      \        \"age\": {\"type\": \"integer\"},\r
+
+      \        \"scores\": {\r
+
+      \            \"type\": \"array\",\r
+
+      \            \"items\": {\"type\": \"integer\"}\r
+
+      \        },\r
+
+      \        \"rating\": {\r
+
+      \            \"type\": \"object\",\r
+
+      \            \"properties\": {\r
+
+      \                \"min\": {\"type\": \"integer\"},\r
+
+      \                \"max\": {\"type\": \"integer\"}\r
+
+      \            }\r
+
+      \        }\r
+
+      \    }\r
+
+      };\r
+
+      \r
+
+      pm.test('Schema is valid', function() {\r
+
+      \    var isValidScheme = tv4.validate(profile, scheme, true, true);\r
+
+      \    pm.expect(isValidScheme).to.be.true;\r
+
+      });"
+    language: text/javascript
+order: 3000
